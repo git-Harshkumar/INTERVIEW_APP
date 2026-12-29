@@ -232,6 +232,7 @@ npm run dev
 Create `.env` files in both backend and frontend directories as shown below:
 
 ### `backend/.env`
+`backend/.env.example` is a copy-paste template of the block below.
 ```env
 # Groq API Configuration
 GROQ_API_KEY=your_groq_api_key_here
@@ -245,8 +246,11 @@ ACCESS_TOKEN_EXPIRE_MINUTES=1440
 HEYGEN_API_KEY=your_heygen_api_key_here
 HEYGEN_AVATAR_ID=Ann_Therapist_public
 
-# Database Connection (Default: SQLite)
-DATABASE_URL=sqlite:///./interview_app.db
+# Database Connection (managed Postgres, e.g. Neon or Render).
+# On Neon copy the POOLED connection string (host ends in -pooler) and keep
+# sslmode=require; the app forces TLS if it is missing.
+# SQLite fallback for a machine with no Postgres: sqlite:///./interview.db
+DATABASE_URL=postgresql://<user>:<password>@<project>-pooler.<region>.aws.neon.tech/<database>?sslmode=require
 
 # Frontend CORS Origin
 FRONTEND_URL=http://localhost:5173
